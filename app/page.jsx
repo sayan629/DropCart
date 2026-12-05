@@ -1,6 +1,4 @@
 
-import { Button } from "@/components/ui/button";
-import { LogIn } from "lucide-react";
 import Image from "next/image";
 import {
   TrendingDown,
@@ -9,7 +7,7 @@ import {
 } from "lucide-react";
 import AddProductForm from "@/components/AddProductForm";
 import AuthButton from "@/components/AuthButton";
-import { createClient } from "@/lib/server";
+import { createClient } from "@/utils/supabase/server";
 
 export default async function Home() {
   const supabase = await createClient();
