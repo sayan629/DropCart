@@ -1,8 +1,42 @@
 import { Button } from "@/components/ui/button";
 import { LogIn } from "lucide-react";
 import Image from "next/image";
+import {
+  TrendingDown,
+  ChartNoAxesCombined,
+  BellRing,
+} from "lucide-react";
 
 export default function Home() {
+
+  const user = null; // Replace with actual user authentication logic
+
+  const products = []; // Replace with actual product data
+
+
+const FEATURES = [
+  {
+    icon: TrendingDown,
+    title: "Real-Time Price Tracking",
+    description:
+      "Monitor product prices across online stores and track every price change effortlessly.",
+  },
+  {
+    icon: ChartNoAxesCombined,
+    title: "Trusted Price History",
+    description:
+      "View historical price trends, compare past prices, and make smarter buying decisions.",
+  },
+  {
+    icon: BellRing,
+    title: "Instant Price Alerts",
+    description:
+      "Set your target price and get notified when a product drops to your desired budget.",
+  },
+];
+
+
+
   return (
     <main className=" min-h-screen bg-linear-to-br from-orange-50 via-white to-orange-50">
       <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10 ">
@@ -27,6 +61,17 @@ export default function Home() {
           </Button>
         </div>
       </header>
+      <section className="py-20 px-4">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight"> 
+            Price drops? We're already on it. 
+            </h2>
+          <p className = "text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+            Track your favorite products and get notified when prices drop. Never miss a deal again!
+          </p>
+        </div>
+      </section>
+
     </main>
   );
 }
