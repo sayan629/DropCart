@@ -7,6 +7,7 @@ import {
   BellRing,
 } from "lucide-react";
 import AddProductForm from "@/components/AddProductForm";
+import AuthButton from "@/components/AuthButton";
 
 export default function Home() {
 
@@ -52,14 +53,8 @@ const FEATURES = [
                />
           </div>
           {/* Auth Buttons */}
-          <Button
-            variant="default"
-            size="sm"
-            className="bg-orange-500 hover:bg-orange-600 gap-2"
-          >
-            <LogIn className="h-4 w-4" />
-            Sign In
-          </Button>
+          <AuthButton user = {user} />
+          
         </div>
       </header>
       <section className="py-20 px-4">
