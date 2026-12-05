@@ -8,11 +8,13 @@ import {
 } from "lucide-react";
 import AddProductForm from "@/components/AddProductForm";
 import AuthButton from "@/components/AuthButton";
+import { createClient } from "@/lib/server";
 
-export default function Home() {
+export default async function Home() {
 
-  const user = null; // Replace with actual user authentication logic
+  const supabase = await createClient(); // Replace with actual user authentication logic
 
+  const { data: { user }, } = await supabase.auth.getUser(); // Fetch the authenticated user
   const products = []; // Replace with actual product data
 
 
