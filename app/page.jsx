@@ -10,6 +10,7 @@ export default function Home() {
                alt="Drop Cart Logo"
                width={600}
                height={200}
+               loading="eager"
                className="h-10 w-auto"
                />
           </div>

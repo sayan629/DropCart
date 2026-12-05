@@ -1,9 +1,9 @@
 import "./globals.css";
 
-const geistSans = Geist({
+export const metadata = {
   title: "Drop Cart",
   description: "A simple shopping cart application built with Next.js.",
-});
+};
 
 
 
