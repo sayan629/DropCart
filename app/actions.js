@@ -14,5 +14,9 @@ export async function signOut() {
 
 
 export async function addProduct(formData){
-    
+    const url = formData.get("url");
+
+    if(!url){
+        throw new Error("URL is required");
+    }
 }
