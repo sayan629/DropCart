@@ -10,6 +10,7 @@ const AddProductForm = ({ user }) =>{
     const handleSubmit = async (e) => {};
 
   return (
+    <>
   <form onSubmit={handleSubmit} className="w-full max=w-2xl mx-auto">
     <div className = "flex flex-col sm:flex-row gap-2">
         <Input 
@@ -40,8 +41,10 @@ const AddProductForm = ({ user }) =>{
     </div>
   </form>
 
+            
+
+</>
   )
-  
 }
 
 export default AddProductForm
