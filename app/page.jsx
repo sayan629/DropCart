@@ -6,6 +6,7 @@ import {
   ChartNoAxesCombined,
   BellRing,
 } from "lucide-react";
+import AddProductForm from "@/components/AddProductForm";
 
 export default function Home() {
 
@@ -70,7 +71,8 @@ const FEATURES = [
             Track your favorite products and get notified when prices drop. Never miss a deal again!
           </p>
 
-          {/* Add Products Buttons */}
+          {/* Add Products form */}
+          <AddProductForm user = {user} />
 
 
           {/* Features */}
