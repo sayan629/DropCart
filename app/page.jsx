@@ -16,7 +16,7 @@ export default async function Home() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const products = [];
+  const products = user?await getProducts():[];
 
   const FEATURES = [
     {
@@ -96,6 +96,18 @@ export default async function Home() {
           )}
         </div>
       </section>
+
+      {user && products.length > 0 && ( 
+        <section className= "max-w-7xl mx-auto px-4 pb-20">
+          <div>
+            <h3> Your Tacked Products </h3>
+            <span className="text-sm text-gray-500">
+              {products.length} {products.length === 1 ? "product" : "products"}
+            </span>
+          </div>
+        </section>
+      )}
+
 
       {/* Empty State */}
       {user && products.length === 0 && (
