@@ -8,6 +8,7 @@ import {
 import AddProductForm from "@/components/AddProductForm";
 import AuthButton from "@/components/AuthButton";
 import { createClient } from "@/utils/supabase/server";
+import ProductCard from "@/components/ProductCard";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -112,7 +113,7 @@ export default async function Home() {
           
           <div className="grid gap-6 md:grid-cols-2 items-start">
             {products.map((product) => (
-              <product-card key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} />
             ))}
 
           </div>
