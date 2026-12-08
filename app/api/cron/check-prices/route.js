@@ -20,7 +20,54 @@ export async function POST(request) {
             .from("products")
             .select("*");
 
+        if (productsError) throw productsError;
+        console.log(`Found ${products.length} products to check`);
 
+        const results = {
+            total: products.length,
+            updated: 0,
+            failed: 0,
+            priceChanges: 0,
+            alertsSent: 0,
+        };
+
+        for (const product of products) {
+            try {
+                const productData = await scrapeProduct(product.url);
+
+                if (!productData.currentPrice) {
+                    results.failed++;
+                    continue;
+                }
+                const newPrice = parseFloat(productData.currentPrice);
+                const oldPrice = parseFloat(product.current_price)
+
+                await supabase
+                    .from("products")
+                    .update({
+                        current_price: newPrice,
+                        currency: productData.currencyCode || product.currency,
+                        name: productData.productName || product.name,
+                        image_url: productData.productImageUrl || product.image_url,
+                        updated_at: new Date().toISOString(),
+                    })
+                    .eq("id", product.id);
+                
+                if (oldPrice !== newPrice) {
+                    await supabase.from("price_history").insert({
+                        product_id: product.id,
+                        price: newPrice,
+                        currency: productData.currencyCode || product.currency,
+                    });
+
+
+                    
+                }
+
+            } catch (error) {
+                
+            }
+        }
 
     } catch (error) {
         
