@@ -9,6 +9,7 @@ import AddProductForm from "@/components/AddProductForm";
 import AuthButton from "@/components/AuthButton";
 import { createClient } from "@/utils/supabase/server";
 import ProductCard from "@/components/ProductCard";
+import { getProducts } from "./actions";
 
 export default async function Home() {
   const supabase = await createClient();

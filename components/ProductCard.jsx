@@ -4,7 +4,15 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 import { Card, CardContent, CardFooter, CardHeader } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { ChevronDown, ChevronUp, TrendingDown } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Trash2,
+  TrendingDown,
+} from "lucide-react";
+import Link from "next/link";
+import { Button } from "./ui/button";
 
 const ProductCard = ({ product }) => {
   const [showChart, setShowChart] = useState(false);
@@ -76,13 +84,34 @@ const ProductCard = ({ product }) => {
             )}
           </Button>
 
-          <Button variant="outline" size="sm" asChild className="gap-1">
-            <Link href={product.url} target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="w-4 h-4" />
-              View Product
-            </Link>
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-1"
+            render={
+              <Link
+                href={product.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            <ExternalLink className="w-4 h-4" />
+            View Product
           </Button>
-        </div>
+
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleDelete}
+              disabled={deleting}
+              className="text-red-600 hover:text-red-700 hover:bg-red-50 gap-1"
+            >
+              <Trash2 className="w-4 h-4" />
+              Remove
+            </Button>
+          </div>
+
       </CardContent>
       <CardFooter>
         <p>Card Footer</p>
