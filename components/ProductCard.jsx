@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
+import PriceChart from "./PriceChart";
 
 const ProductCard = ({ product }) => {
   const router = useRouter();
