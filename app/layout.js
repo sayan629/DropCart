@@ -1,17 +1,18 @@
+
 import { Toaster } from "@/components/ui/sonner";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 export const metadata = {
   title: "Drop Cart",
-  description: "A simple shopping cart application built with Next.js.",
+  description: "Track product prices and get instant price-drop alerts.",
 };
-
-
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}
+      <body className={GeistSans.className}>
+        {children}
         <Toaster richColors />
       </body>
     </html>
