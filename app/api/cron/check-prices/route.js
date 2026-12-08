@@ -60,10 +60,28 @@ export async function POST(request) {
                         currency: productData.currencyCode || product.currency,
                     });
 
+                    results.priceChanges++;
 
-                    
+                    if (newPrice < oldPrice) {
+                        const {
+                        data: { user },
+                        } = await supabase.auth.admin.getUserById(product.user_id);
+
+                        if (user?.email) {
+                            const emailResult = await sendPriceDropAlert(
+                                user.email,
+                                product,
+                                oldPrice,
+                                newPrice
+                            );
+
+                        if (emailResult.success) {
+                            results.alertsSent++;
+                        }
+                    }
+                    }
                 }
-
+                 results.updated++;
             } catch (error) {
                 
             }
