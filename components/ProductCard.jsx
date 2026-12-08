@@ -24,8 +24,20 @@ const ProductCard = ({ product }) => {
     }
 
   return (
-        <Card>
-            <CardHeader>
+        <Card className="hover:shadow-lg transition-shadow">
+            <CardHeader className={"pb-3"}>
+                <div className="flex gap-4">
+                    {product.image_url && (
+                        <img
+                            src={product.image_url}
+                            alt={product.name}
+                            className="w-20 h-20 object-cover rounded-md border"
+                        />
+                    )}
+
+                    
+
+                </div>
             </CardHeader>
             <CardContent>
                 <p>Card Content</p>
