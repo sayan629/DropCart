@@ -1,6 +1,9 @@
+
 "use client";
+
 import { deleteProduct } from "@/app/actions";
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Card, CardContent, CardFooter, CardHeader } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -15,27 +18,36 @@ import Link from "next/link";
 import { Button } from "./ui/button";
 
 const ProductCard = ({ product }) => {
+  const router = useRouter();
+
   const [showChart, setShowChart] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const handleDelete = async () => {
     if (!confirm("Remove this product from tracking?")) return;
 
-    setDeleting(true);
-    const result = await deleteProduct(product.id);
+    try {
+      setDeleting(true);
 
-    if (result.error) {
-      toast.error(result.error);
-    } else {
-      toast.success(result.message || "Product removed successfully");
-      setUrl("");
+      const result = await deleteProduct(product.id);
+
+      if (result.error) {
+        toast.error(result.error);
+      } else {
+        toast.success(result.message || "Product removed successfully");
+        router.refresh();
+      }
+    } catch (error) {
+      toast.error("Failed to remove product");
+      console.error("Delete product error:", error);
+    } finally {
+      setDeleting(false);
     }
-    setDeleting(false);
   };
 
   return (
     <Card className="hover:shadow-lg transition-shadow">
-      <CardHeader className={"pb-3"}>
+      <CardHeader className="pb-3">
         <div className="flex gap-4">
           {product.image_url && (
             <img
@@ -63,6 +75,7 @@ const ProductCard = ({ product }) => {
           </div>
         </div>
       </CardHeader>
+
       <CardContent>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -88,34 +101,36 @@ const ProductCard = ({ product }) => {
             variant="outline"
             size="sm"
             className="gap-1"
-            render={
-              <Link
-                href={product.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
+            asChild
           >
-            <ExternalLink className="w-4 h-4" />
-            View Product
+            <Link
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ExternalLink className="w-4 h-4" />
+              View Product
+            </Link>
           </Button>
 
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleDelete}
-              disabled={deleting}
-              className="text-red-600 hover:text-red-700 hover:bg-red-50 gap-1"
-            >
-              <Trash2 className="w-4 h-4" />
-              Remove
-            </Button>
-          </div>
-
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleDelete}
+            disabled={deleting}
+            className="text-red-600 hover:text-red-700 hover:bg-red-50 gap-1"
+          >
+            <Trash2 className="w-4 h-4" />
+            {deleting ? "Removing..." : "Remove"}
+          </Button>
+        </div>
       </CardContent>
-      <CardFooter>
-        <p>Card Footer</p>
-      </CardFooter>
+
+      {showChart && (
+        <CardFooter className="pt-0">
+          <PriceChart productId={product.id} />
+        </CardFooter>
+      )}
     </Card>
   );
 };
