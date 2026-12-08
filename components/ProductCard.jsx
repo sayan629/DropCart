@@ -3,6 +3,8 @@ import { deleteProduct } from '@/app/actions';
 import React, { useState } from 'react'
 import { toast } from 'sonner';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
+import { Badge } from './ui/badge';
+import { TrendingDown } from 'lucide-react';
 
 const ProductCard = ({ product }) => {
     const [showChart, setShowChart] = useState(false);
@@ -35,8 +37,22 @@ const ProductCard = ({ product }) => {
                         />
                     )}
 
-                    
+                    <div className="flex-1 min-w-0">
+                        <h3 className = "font-semibold text-gray-900 line-clamp-2 mb-2">
+                            {product.name}
+                        </h3>
 
+                    <div className="flex items-baseline gap-2">
+                        <span className="text-3xl font-bold text-orange-500">
+                            {product.currency} {product.current_price.toFixed(2)}
+                        </span>
+
+                    <Badge variant="secondary" className="gap-1">
+                        <TrendingDown className="w-3 h-3" />
+                        Tracking
+                    </Badge>
+                    </div>
+                    </div>
                 </div>
             </CardHeader>
             <CardContent>
