@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { toast } from 'sonner';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 import { Badge } from './ui/badge';
-import { TrendingDown } from 'lucide-react';
+import { ChevronDown, ChevronUp, TrendingDown } from 'lucide-react';
 
 const ProductCard = ({ product }) => {
     const [showChart, setShowChart] = useState(false);
@@ -55,8 +55,27 @@ const ProductCard = ({ product }) => {
                     </div>
                 </div>
             </CardHeader>
-            <CardContent>
-                <p>Card Content</p>
+        <CardContent>
+            <div className="flex flex-wrap gap-2">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowChart(!showChart)}
+                        className="gap-1"
+                    >
+                        {showChart ? (
+                        <>
+                            <ChevronUp className="w-4 h-4" />
+                            Hide Chart
+                        </>
+                        ) : (
+                        <>
+                            <ChevronDown className="w-4 h-4" />
+                            Show Chart
+                        </>
+                        )}
+                    </Button>
+          </div>
             </CardContent>
             <CardFooter>
                 <p>Card Footer</p>
