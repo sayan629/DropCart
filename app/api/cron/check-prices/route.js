@@ -1,4 +1,5 @@
 import { sendPriceDropAlert } from "@/lib/email";
+import { scrapeProduct } from "@/lib/firecrawl";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 
@@ -104,3 +105,4 @@ export async function GET() {
     message: "Price check endpoint is working. Use POST to trigger.",
   });
 }
+
