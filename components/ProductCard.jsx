@@ -1,4 +1,3 @@
-
 "use client";
 
 import { deleteProduct } from "@/app/actions";
@@ -47,29 +46,36 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <Card className="hover:shadow-lg transition-shadow">
-      <CardHeader className="pb-3">
+    <Card className="gap-0 rounded-sm border-2 border-foreground bg-card py-0 shadow-[5px_5px_0_var(--foreground)] ring-0 transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--foreground)]">
+      {/* signal-orange strip, like a shelf label */}
+      <div className="h-2 w-full bg-signal" />
+
+      <CardHeader className="pb-3 pt-5">
         <div className="flex gap-4">
           {product.image_url && (
             <img
               src={product.image_url}
               alt={product.name}
-              className="w-20 h-20 object-cover rounded-md border"
+              className="h-20 w-20 rounded-sm border-2 border-foreground bg-white object-cover"
             />
           )}
 
-          <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-gray-900 line-clamp-2 mb-2">
+          <div className="min-w-0 flex-1">
+            <h3 className="mb-2 line-clamp-2 text-lg font-bold leading-snug text-card-foreground">
               {product.name}
             </h3>
 
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-orange-500">
-                {product.currency} {product.current_price.toFixed(2)}
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-display text-5xl leading-none text-card-foreground">
+                <span className="mr-1.5 text-2xl">{product.currency}</span>
+                {product.current_price.toFixed(2)}
               </span>
 
-              <Badge variant="secondary" className="gap-1">
-                <TrendingDown className="w-3 h-3" />
+              <Badge
+                variant="secondary"
+                className="gap-1 rounded-sm bg-highlight font-semibold text-[#17223b]"
+              >
+                <TrendingDown className="h-3 w-3" />
                 Tracking
               </Badge>
             </div>
@@ -77,22 +83,22 @@ const ProductCard = ({ product }) => {
         </div>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="pb-5">
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => setShowChart(!showChart)}
-            className="gap-1"
+            className="gap-1 rounded-sm border-2 border-foreground font-semibold hover:bg-accent"
           >
             {showChart ? (
               <>
-                <ChevronUp className="w-4 h-4" />
+                <ChevronUp className="h-4 w-4" />
                 Hide Chart
               </>
             ) : (
               <>
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="h-4 w-4" />
                 Show Chart
               </>
             )}
@@ -101,7 +107,7 @@ const ProductCard = ({ product }) => {
           <Button
             variant="outline"
             size="sm"
-            className="gap-1"
+            className="gap-1 rounded-sm border-2 border-foreground font-semibold hover:bg-accent"
             asChild
           >
             <Link
@@ -109,7 +115,7 @@ const ProductCard = ({ product }) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="h-4 w-4" />
               View Product
             </Link>
           </Button>
@@ -119,16 +125,16 @@ const ProductCard = ({ product }) => {
             size="sm"
             onClick={handleDelete}
             disabled={deleting}
-            className="text-red-600 hover:text-red-700 hover:bg-red-50 gap-1"
+            className="gap-1 rounded-sm font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-4 w-4" />
             {deleting ? "Removing..." : "Remove"}
           </Button>
         </div>
       </CardContent>
 
       {showChart && (
-        <CardFooter className="pt-0">
+        <CardFooter className="border-t-2 border-dashed border-foreground/30 pb-5 pt-5">
           <PriceChart productId={product.id} />
         </CardFooter>
       )}

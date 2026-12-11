@@ -37,14 +37,14 @@ const AddProductForm = ({ user }) =>{
 
   return (
     <>
-  <form onSubmit={handleSubmit} className="w-full max=w-2xl mx-auto">
-    <div className = "flex flex-col sm:flex-row gap-2">
-        <Input 
+  <form onSubmit={handleSubmit} className="w-full max-w-2xl">
+    <div className="flex flex-col gap-3 sm:flex-row">
+        <Input
         type="url"
         value = {url}
         onChange = {(e) => setUrl(e.target.value)}
         placeholder="Enter product URL"
-        className="h-12 text-base"
+        className="h-12 rounded-sm border-2 border-foreground bg-card px-4 text-base placeholder:text-muted-foreground focus-visible:border-signal focus-visible:ring-signal/30"
         required
         disabled = {loading}
         />
@@ -52,7 +52,7 @@ const AddProductForm = ({ user }) =>{
         <Button
             type="submit"
             disabled={loading}
-            className="bg-orange-500 hover:bg-orange-600 h-10 sm:h-12 px-8"
+            className="h-12 rounded-sm border-2 border-foreground bg-signal px-8 text-base font-bold text-[#17223b] shadow-[4px_4px_0_var(--foreground)] transition-[transform,box-shadow] hover:bg-signal active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-70"
             size="lg"
         >
              {loading ? (

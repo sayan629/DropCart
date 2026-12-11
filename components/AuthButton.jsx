@@ -12,7 +12,12 @@ export default function AuthButton({ user }) {
   if (user) {
     return (
       <form action={signOut}>
-        <Button variant="ghost" size="sm" type="submit" className="gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          type="submit"
+          className="gap-2 rounded-sm font-semibold text-foreground"
+        >
           <LogOut className="w-4 h-4" />
           Sign Out
         </Button>
@@ -26,7 +31,7 @@ export default function AuthButton({ user }) {
         onClick={() => setShowAuthModal(true)}
         variant="default"
         size="sm"
-        className="bg-orange-500 hover:bg-orange-600 gap-2"
+        className="gap-2 rounded-sm border-2 border-foreground bg-signal font-bold text-[#17223b] shadow-[3px_3px_0_var(--foreground)] transition-[transform,box-shadow] hover:bg-signal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
       >
         <LogIn className="w-4 h-4" />
         Sign In

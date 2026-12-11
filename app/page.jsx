@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import {
   TrendingDown,
@@ -18,7 +17,7 @@ export default async function Home() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const products = user?await getProducts():[];
+  const products = user ? await getProducts() : [];
 
   const FEATURES = [
     {
@@ -42,9 +41,9 @@ export default async function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-linear-to-br from-orange-50 via-white to-orange-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10">
-        <div className="mx-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <main className="min-h-screen bg-background">
+      <header className="sticky top-0 z-10 border-b-2 border-foreground bg-background">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Image
               src="/logo.png"
@@ -61,81 +60,109 @@ export default async function Home() {
         </div>
       </header>
 
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight">
-            Price drops? We're already on it.
-          </h2>
+      <section className="px-4 pb-16 pt-12 sm:px-6 lg:pt-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            <div>
+              <h1 className="font-display text-[clamp(3.5rem,10vw,8.5rem)] leading-[0.86] text-foreground">
+                Price drops? We&apos;re already on it.
+              </h1>
 
-          <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
-            Track your favorite products and get notified when prices drop.
-            Never miss a deal again!
-          </p>
+              <p className="mt-6 max-w-md text-lg text-muted-foreground">
+                Track your favorite products and get notified when prices
+                drop. Never miss a deal again!
+              </p>
 
-          {/* Add Products form */}
-          <AddProductForm user={user} />
+              {/* Add Products form */}
+              <div className="mt-10 max-w-2xl">
+                <AddProductForm user={user} />
+              </div>
+            </div>
+
+            {/* Decorative price tag: swings in, then the price ticks down */}
+            <div
+              aria-hidden="true"
+              className="price-tag-wrap mx-auto w-full max-w-[18rem] lg:justify-self-center"
+            >
+              <div className="price-tag">
+                <p className="price-tag-was text-sm font-medium">
+                  Was <span className="line-through">899</span>
+                </p>
+                <p className="price-ticker font-display text-[7rem] leading-none" />
+                <p className="price-tag-note text-sm font-semibold">
+                  Target reached. Alert sent.
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* Features */}
           {products.length === 0 && (
-            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16">
-              {FEATURES.map(({ icon: Icon, title, description }) => (
-                <div
-                  key={title}
-                  className="bg-white p-6 rounded-xl border border-gray-200"
-                >
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                    <Icon className="w-6 h-6 text-orange-500" />
-                  </div>
+            <div className="receipt mt-20">
+              <ul className="divide-y-2 divide-dashed divide-foreground/25 md:grid md:grid-cols-3 md:divide-x-2 md:divide-y-0">
+                {FEATURES.map(({ icon: Icon, title, description }) => (
+                  <li
+                    key={title}
+                    className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-1 md:first:pl-0 md:last:pr-0"
+                  >
+                    <Icon
+                      className="mb-4 size-7 text-signal"
+                      strokeWidth={2.25}
+                    />
 
-                  <h3 className="font-semibold text-gray-900 mb-2">
-                    {title}
-                  </h3>
+                    <h3 className="font-display text-3xl leading-none text-card-foreground">
+                      {title}
+                    </h3>
 
-                  <p className="text-sm text-gray-600">{description}</p>
-                </div>
-              ))}
+                    <p className="mt-3 text-base text-muted-foreground">
+                      {description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>
       </section>
 
-      {user && products.length > 0 && ( 
-        <section className= "max-w-7xl mx-auto px-4 pb-20">
-          <div className= "flex items-center justify-between mb-6">
-
-            <h3 className="text-2xl font-bold text-gray-900">
+      {user && products.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+          <div className="mb-8 flex items-end justify-between border-b-2 border-foreground pb-3">
+            <h2 className="font-display text-4xl leading-none text-foreground sm:text-5xl">
               Your Tracked Products
-            </h3>
+            </h2>
 
-            <span className="text-sm text-gray-500">
+            <span className="text-sm font-medium text-muted-foreground">
               {products.length} {products.length === 1 ? "product" : "products"}
             </span>
           </div>
-          
-          <div className="grid gap-6 md:grid-cols-2 items-start">
+
+          <div className="grid items-start gap-6 md:grid-cols-2">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
-
           </div>
-
         </section>
       )}
 
-
       {/* Empty State */}
       {user && products.length === 0 && (
-        <section className="max-w-2xl mx-auto px-4 pb-20 text-center">
-          <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-12">
-            <TrendingDown className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+          <div className="flex max-w-2xl items-start gap-5 border-2 border-dashed border-foreground/40 p-8">
+            <TrendingDown
+              className="size-10 shrink-0 text-signal"
+              strokeWidth={2.25}
+            />
 
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">
-              No products yet
-            </h3>
+            <div>
+              <h3 className="font-display text-3xl leading-none text-foreground">
+                No products yet
+              </h3>
 
-            <p className="text-gray-600">
-              Add your first product above to start tracking prices!
-            </p>
+              <p className="mt-2 text-muted-foreground">
+                Add your first product above to start tracking prices!
+              </p>
+            </div>
           </div>
         </section>
       )}

@@ -26,19 +26,21 @@ export default function AuthModal({ isOpen, onClose }) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Sign in to continue</DialogTitle>
-          <DialogDescription>
+      <DialogContent className="rounded-sm border-2 border-foreground bg-card p-8 shadow-[6px_6px_0_var(--foreground)] ring-0 sm:max-w-md">
+        <DialogHeader className="gap-3 text-left">
+          <DialogTitle className="font-display! text-4xl leading-none font-extrabold text-card-foreground">
+            Sign in to continue
+          </DialogTitle>
+          <DialogDescription className="text-base text-muted-foreground">
             Track product prices and get alerts on price drops
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4 py-4">
+        <div className="flex flex-col gap-4 pt-2">
           <Button
             onClick={handleGoogleLogin}
             variant="outline"
-            className="w-full gap-2"
+            className="h-12 w-full gap-3 rounded-sm border-2 border-foreground bg-card text-base font-semibold text-card-foreground shadow-[4px_4px_0_var(--foreground)] transition-[transform,box-shadow] hover:bg-accent active:translate-x-1 active:translate-y-1 active:shadow-none"
             size="lg"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">

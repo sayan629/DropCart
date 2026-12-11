@@ -43,8 +43,8 @@ export default function PriceChart({ productId }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-8 text-gray-500 w-full">
-        <Loader2 className="w-5 h-5 animate-spin mr-2" />
+      <div className="flex w-full items-center justify-center py-8 text-muted-foreground">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
         Loading chart...
       </div>
     );
@@ -52,35 +52,53 @@ export default function PriceChart({ productId }) {
 
   if (data.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-500 w-full">
+      <div className="w-full border-2 border-dashed border-foreground/30 px-4 py-8 text-center text-muted-foreground">
         No price history yet. Check back after the first daily update!
       </div>
     );
   }
 
   return (
-    <div className="w-full">
-      <h4 className="text-sm font-semibold mb-4 text-gray-700">
+    <div className="w-full text-muted-foreground">
+      <h4 className="font-display mb-4 text-2xl leading-none text-foreground">
         Price History
       </h4>
       <ResponsiveContainer width="100%" height={200}>
         <LineChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-          <XAxis dataKey="date" tick={{ fontSize: 12 }} stroke="#9ca3af" />
-          <YAxis tick={{ fontSize: 12 }} stroke="#9ca3af" />
+          <CartesianGrid
+            strokeDasharray="2 4"
+            stroke="currentColor"
+            strokeOpacity={0.35}
+            vertical={false}
+          />
+          <XAxis
+            dataKey="date"
+            tick={{ fontSize: 12, fill: "currentColor" }}
+            stroke="currentColor"
+            tickLine={false}
+          />
+          <YAxis
+            tick={{ fontSize: 12, fill: "currentColor" }}
+            stroke="currentColor"
+            tickLine={false}
+            axisLine={false}
+          />
           <Tooltip
+            cursor={{ stroke: "currentColor", strokeOpacity: 0.4 }}
             contentStyle={{
-              backgroundColor: "white",
-              border: "1px solid #e5e7eb",
-              borderRadius: "6px",
+              backgroundColor: "var(--card)",
+              color: "var(--card-foreground)",
+              border: "2px solid var(--foreground)",
+              borderRadius: "2px",
+              boxShadow: "3px 3px 0 var(--foreground)",
             }}
           />
           <Line
-            type="monotone"
+            type="stepAfter"
             dataKey="price"
-            stroke="#FA5D19"
-            strokeWidth={2}
-            dot={{ fill: "#FA5D19", r: 4 }}
+            stroke="#FF5A1F"
+            strokeWidth={3}
+            dot={{ fill: "#FF5A1F", stroke: "#FF5A1F", r: 4 }}
             activeDot={{ r: 6 }}
           />
         </LineChart>
